@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Dilmurod - professional web developer portfolio. Zamonaviy veb-saytlar va ilovalar yaratuvchisi.">
+    <meta name="author" content="Dilmurod">
+    <title>Dilmurod | Web Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.2s ease;
+            scroll-behavior: smooth;
+        }
+
+        /* Theme Variables */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #eff6ff;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body.dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-light: #334155;
+            --primary-light: #1e293b;
+        }
+
+        /* Base */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-primary);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 1.4rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 120px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-light);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; transform: scale(0.8);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-image {
+            background: var(--bg-secondary);
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+
+        /* Working person avatar SVG */
+        .avatar-working svg {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-paragraph {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .code-window {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .window-header {
+            background: var(--bg-secondary);
+            padding: 12px 16px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red { background: #ef4444; }
+        .yellow { background: #eab308; }
+        .green { background: #22c55e; }
+
+        .window-content {
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+        }
+
+        .code-keyword { color: #c084fc; }
+        .code-string { color: #60a5fa; }
+        .code-property { color: #fde047; }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 28px;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-icon svg {
+            width: 48px;
+            height: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .skill-progress {
+            margin-top: 20px;
+            height: 6px;
+            background: var(--border-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .project-placeholder {
+            text-align: center;
+        }
+
+        .project-tags {
+            padding: 16px 20px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .project-title {
+            font-size: 1.35rem;
+            padding: 12px 20px 0;
+        }
+
+        .project-description {
+            padding: 8px 20px;
+            color: var(--text-muted);
+        }
+
+        .project-footer {
+            padding: 16px 20px 24px;
+        }
+
+        .project-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Contact */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .method-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary);
+        }
+
+        .method-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .method-value {
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border-light);
+            padding: 48px 0 24px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 60px;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            margin-bottom: 12px;
+        }
+
+        .footer-list a {
+            text-decoration: none;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .social-link {
+            color: var(--text-muted);
+            margin-left: 20px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+            font-size: 24px;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .hero-content, .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="10" fill="url(#logoGrad)" />
+                            <path d="M14 12L26 12C28.2091 12 30 13.7909 30 16L30 24C30 26.2091 28.2091 28 26 28L14 28L14 12Z" stroke="white" stroke-width="2" fill="none" />
+                            <path d="M18 18L22 18" stroke="white" stroke-width="2" stroke-linecap="round" />
+                            <path d="M20 20L20 24" stroke="white" stroke-width="2" stroke-linecap="round" />
+                            <path d="M10 16L14 20L10 24" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#3b82f6" />
+                                    <stop offset="1" stop-color="#8b5cf6" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">DilmurodDev</span>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" class="nav-link active">Bosh sahifa</a>
+                    <a href="#about" class="nav-link">Men haqimda</a>
+                    <a href="#skills" class="nav-link">Ko'nikmalar</a>
+                    <a href="#projects" class="nav-link">Loyihalar</a>
+                    <a href="#contact" class="nav-link">Aloqa</a>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="hero-badge">
+                            <span class="badge-dot"></span>
+                            <span>Ishga tayyor</span>
+                        </div>
+                        <h1 class="hero-title">Salom, men <span class="gradient-text">Dilmurod</span></h1>
+                        <h2 class="hero-subtitle">Frontend Dasturchi & Veb yaratuvchi</h2>
+                        <p class="hero-description">
+                            Zamonaviy, tezkor va responsive veb-saytlar yarataman. HTML, CSS, JavaScript va zamonaviy texnologiyalar bilan ishlayman. Mijozlarim ehtiyojiga mos interaktiv loyihalar.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#projects" class="btn btn-primary">Loyihalarni ko'rish →</a>
+                            <a href="#contact" class="btn btn-secondary">Bog'lanish</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="avatar-working">
+                            <svg width="300" height="300" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="200" cy="200" r="180" fill="var(--primary)" fill-opacity="0.08" />
+                                <circle cx="200" cy="200" r="160" stroke="var(--primary)" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="8 8" />
+                                <rect x="60" y="260" width="280" height="20" rx="6" fill="var(--text-secondary)" fill-opacity="0.3" />
+                                <rect x="80" y="280" width="30" height="60" rx="4" fill="var(--text-secondary)" fill-opacity="0.2" />
+                                <rect x="290" y="280" width="30" height="60" rx="4" fill="var(--text-secondary)" fill-opacity="0.2" />
+                                <rect x="130" y="210" width="140" height="90" rx="8" fill="#1e293b" stroke="var(--border-light)" stroke-width="2" />
+                                <rect x="140" y="220" width="120" height="60" rx="4" fill="#0f172a" />
+                                <line x1="150" y1="235" x2="190" y2="235" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" />
+                                <line x1="150" y1="250" x2="230" y2="250" stroke="#c084fc" stroke-width="3" stroke-linecap="round" />
+                                <line x1="150" y1="265" x2="210" y2="265" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+                                <rect x="135" y="295" width="130" height="8" rx="3" fill="#334155" />
+                                <rect x="185" y="170" width="40" height="70" rx="12" fill="var(--primary)" fill-opacity="0.8" />
+                                <circle cx="205" cy="145" r="28" fill="#fcd34d" stroke="#d97706" stroke-width="2" />
+                                <path d="M180 140 Q185 115 205 115 Q225 115 230 140" fill="#78350f" />
+                                <circle cx="196" cy="143" r="3" fill="#0f172a" />
+                                <circle cx="214" cy="143" r="3" fill="#0f172a" />
+                                <line x1="191" y1="136" x2="199" y2="138" stroke="#78350f" stroke-width="2" />
+                                <line x1="219" y1="136" x2="211" y2="138" stroke="#78350f" stroke-width="2" />
+                                <path d="M196 154 Q205 162 214 154" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round" />
+                                <path d="M185 190 L155 230 L145 225" stroke="#fcd34d" stroke-width="10" stroke-linecap="round" fill="none" />
+                                <path d="M225 190 L260 220 L265 215" stroke="#fcd34d" stroke-width="10" stroke-linecap="round" fill="none" />
+                                <rect x="280" y="235" width="22" height="28" rx="4" fill="#ef4444" fill-opacity="0.7" />
+                                <path d="M302 245 Q312 245 312 255 Q312 265 302 265" stroke="#ef4444" stroke-width="3" fill="none" />
+                                <ellipse cx="291" cy="235" rx="11" ry="4" fill="#7f1d1d" />
+                                <path d="M288 230 Q286 222 290 218" stroke="var(--text-muted)" stroke-width="2" fill="none" opacity="0.6" />
+                                <path d="M296 230 Q298 220 294 215" stroke="var(--text-muted)" stroke-width="2" fill="none" opacity="0.6" />
+                                <circle cx="100" cy="240" r="12" fill="#f59e0b" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Tanishing</span>
+                    <h2 class="section-title">Men haqimda</h2>
+                    <p class="section-description">Kod va dizayn orqali muammolarni yechaman</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p class="about-paragraph"><strong>Dilmurod</strong> – veb-dasturchi va interaktiv interfeyslar yaratuvchisi. 2 yildan ortiq tajribaga ega bo'lib, turli sohalar uchun 3 dan ortiq loyihalarni amalga oshirganman.</p>
+                        <p class="about-paragraph">Har bir loyihada toza kod, yuqori ishlash va intuitiv dizaynni ta'minlayman. Men qilgan ishlarim orqali bizneslar onlayn mavjudligini kuchaytiradi va foydalanuvchilarni jalb qiladi. Quyida mening asosiy ko'rsatkichlarim:</p>
+                        <div class="about-stats">
+                            <div class="stat-item"><div class="stat-number">3+</div><div>Tugallangan loyihalar</div></div>
+                            <div class="stat-item"><div class="stat-number">100%</div><div>Mijozlar qoniqishi</div></div>
+                            <div class="stat-item"><div class="stat-number">2+</div><div>Yillik tajriba</div></div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="code-window">
+                            <div class="window-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span style="margin-left: 8px;">dilmurod.js</span></div>
+                            <div class="window-content">
+                                <pre><code><span class="code-keyword">const</span> developer = {
+  <span class="code-property">name</span>: <span class="code-string">"Dilmurod"</span>,
+  <span class="code-property">role</span>: <span class="code-string">"Frontend Developer"</span>,
+  <span class="code-property">workDone</span>: <span class="code-string">"3+ veb-loyiha"</span>,
+  <span class="code-property">mission</span>: <span class="code-string">"Eng yaxshi veb tajriba"</span>
+};</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills" id="skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Ko'nikmalarim</span>
+                    <h2 class="section-title">Texnologiyalar</h2>
+                    <p class="section-description">Men ishlaydigan asosiy vositalar</p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 18L4 14L12 10L20 14L12 18Z" stroke-width="2"/><path d="M4 10L12 6L20 10" stroke-width="2"/></svg></div><h3 class="skill-name">HTML5</h3><p class="skill-description" style="color:var(--text-muted)">Semantik va zamonaviy struktura</p><div class="skill-progress"><div class="progress-bar" style="width:95%"></div></div></div>
+                    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 8L3 12L7 16M17 8L21 12L17 16M14 4L10 20" stroke-width="2"/></svg></div><h3 class="skill-name">CSS3 / Tailwind</h3><p class="skill-description" style="color:var(--text-muted)">Responsive va animatsiyali dizayn</p><div class="skill-progress"><div class="progress-bar" style="width:90%"></div></div></div>
+                    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke-width="2"/><path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke-width="2"/></svg></div><h3 class="skill-name">JavaScript</h3><p class="skill-description" style="color:var(--text-muted)">Interaktiv va dinamik funksiyalar</p><div class="skill-progress"><div class="progress-bar" style="width:85%"></div></div></div>
+                    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 6V12L16 14" stroke-width="2"/></svg></div><h3 class="skill-name">React.js</h3><p class="skill-description" style="color:var(--text-muted)">Komponentli ilovalar</p><div class="skill-progress"><div class="progress-bar" style="width:80%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Mening ishlarim</span>
+                    <h2 class="section-title">Portfolio</h2>
+                    <p class="section-description">Yaratgan veb-saytlarim va ilovalarim</p>
+                </div>
+                <div class="projects-grid">
+                    <!-- 1. Turistik ferma -->
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-placeholder">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="white"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="white" fill="none"/><polyline points="9 22 9 12 15 12 15 22" stroke="white" fill="none"/></svg>
+                                <p style="margin-top: 12px;">Turistik Ferma</p>
+                            </div>
+                        </div>
+                        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+                        <h3 class="project-title">Turistik Ferma – O‘zbekiston</h3>
+                        <p class="project-description">O‘zbekiston tabiati, arxitekturasi, milliy taomlari va madaniy merosini targ‘ib qiluvchi sayt.</p>
+                        <div class="project-footer"><a href="https://dilmurodbaxronov2-rgb.github.io/turistik-ferma/" target="_blank" class="project-btn">Ko'rish →</a></div>
+                    </div>
+                    <!-- 2. Sensorika -->
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-placeholder">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="white"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="white" fill="none"/><line x1="8" y1="21" x2="16" y2="21" stroke="white"/><line x1="12" y1="17" x2="12" y2="21" stroke="white"/></svg>
+                                <p style="margin-top: 12px;">Sensorika</p>
+                            </div>
+                        </div>
+                        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Frontend</span></div>
+                        <h3 class="project-title">Sensorika – Front-End kursi</h3>
+                        <p class="project-description">Front-End dasturlash kursi bitiruvchilari portfolio sahifasi. O‘quvchilar haqida ma'lumot.</p>
+                        <div class="project-footer"><a href="https://dilmurodbaxronov2-rgb.github.io/sensorika/" target="_blank" class="project-btn">Ko'rish →</a></div>
+                    </div>
+                    <!-- 3. Cacteyl -->
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-placeholder">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="white"><path d="M12 2v20M2 12h20" stroke="white" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="white" opacity="0.7"/></svg>
+                                <p style="margin-top: 12px;">Cacteyl</p>
+                            </div>
+                        </div>
+                        <div class="project-tags"><span class="tag">Web</span><span class="tag">Modern</span></div>
+                        <h3 class="project-title">Cacteyl – zamonaviy loyiha</h3>
+                        <p class="project-description">Interaktiv va kreativ veb-ilova. Yangi texnologiyalar asosida ishlab chiqilgan.</p>
+                        <div class="project-footer"><a href="https://dilmurodbaxronov2-rgb.github.io/cacteyl/" target="_blank" class="project-btn">Ko'rish →</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="section-header"><span class="section-label">Aloqa</span><h2 class="section-title">Bog'lanish</h2><p class="section-description">Loyihangizni muhokama qilish uchun yozing</p></div>
+                <div class="contact-content">
+                    <div class="contact-info"><h3>Keling, birgalikda ishlaylik!</h3><p>Yangi loyiha yoki hamkorlik haqida gaplashishga doim tayyorman.</p>
+                        <div class="contact-method"><div class="method-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 8l9 5 9-5M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div><div class="method-label">Email</div><a href="mailto:dilmurod@dev.uz" class="method-value">dilmurod@dev.uz</a></div></div>
+                        <div class="contact-method"><div class="method-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a10 10 0 00-3.16 19.47c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.1-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.4-2 1.04-2.7-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02.8-.22 1.66-.33 2.52-.33.86 0 1.72.11 2.52.33 1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.65.7 1.04 1.6 1.04 2.7 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0012 2z"/></svg></div><div><div class="method-label">GitHub</div><a href="#" class="method-value">github.com/dilmuroddev</a></div></div>
+                        <div class="contact-method"><div class="method-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="method-label">Telegram</div><a href="#" class="method-value">@dilmurod_dev</a></div></div>
+                    </div>
+                    <form class="contact-form" id="contactForm"><div class="form-group"><label class="form-label">Ismingiz</label><input type="text" class="form-input" placeholder="Ismingiz" required></div><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="email@misol.uz" required></div><div class="form-group"><label class="form-label">Xabar</label><textarea class="form-textarea" rows="4" placeholder="Loyihangiz haqida yozing..."></textarea></div><button type="submit" class="btn btn-primary btn-full">Yuborish →</button></form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><div class="footer-content"><div><div class="footer-logo"><div class="logo-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="10" fill="url(#footerLogoGrad)" />
+                <path d="M14 12L26 12C28.2091 12 30 13.7909 30 16L30 24C30 26.2091 28.2091 28 26 28L14 28L14 12Z" stroke="white" stroke-width="2" fill="none" />
+                <path d="M18 18L22 18" stroke="white" stroke-width="2" stroke-linecap="round" />
+                <path d="M20 20L20 24" stroke="white" stroke-width="2" stroke-linecap="round" />
+                <path d="M10 16L14 20L10 24" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                    <linearGradient id="footerLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#3b82f6" />
+                        <stop offset="1" stop-color="#8b5cf6" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div><span class="logo-text">DilmurodDev</span></div><p>Zamonaviy veb-interfeyslar va yuqori sifatli kod.</p></div><div class="footer-links"><div><h4>Navigatsiya</h4><ul class="footer-list"><li><a href="#home">Bosh sahifa</a></li><li><a href="#about">Haqimda</a></li><li><a href="#projects">Ishlar</a></li><li><a href="#contact">Aloqa</a></li></ul></div><div><h4>Ijtimoiy</h4><ul class="footer-list"><li><a href="#">Telegram</a></li><li><a href="#">GitHub</a></li></ul></div></div></div><div class="footer-bottom"><p>© 2025 Dilmurod. Barcha huquqlar himoyalangan.</p><div><a href="#" class="social-link">🔗</a></div></div></div>
+    </footer>
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        (function() {
+            const themeToggle = document.getElementById('themeToggle');
+            if(localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.body.classList.add('dark');
+                themeToggle.textContent = '☀️';
+            } else { themeToggle.textContent = '🌙'; }
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark');
+                const isDark = document.body.classList.contains('dark');
+                localStorage.theme = isDark ? 'dark' : 'light';
+                themeToggle.textContent = isDark ? '☀️' : '🌙';
+            });
+
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            if(menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    if(navLinks.style.display === 'flex') navLinks.style.display = 'none';
+                    else navLinks.style.display = 'flex';
+                });
+            }
+            window.addEventListener('resize', () => { if(window.innerWidth > 768) navLinks.style.display = 'flex'; else if(window.innerWidth <= 768 && navLinks.style.display !== 'none') navLinks.style.display = 'none'; });
+
+            const scrollBtn = document.getElementById('scrollTop');
+            window.addEventListener('scroll', () => { if(window.scrollY > 400) scrollBtn.classList.add('show'); else scrollBtn.classList.remove('show'); });
+            scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => { const sectionTop = section.offsetTop - 100; if(pageYOffset >= sectionTop) current = section.getAttribute('id'); });
+                navItems.forEach(link => { link.classList.remove('active'); if(link.getAttribute('href') === `#${current}`) link.classList.add('active'); });
+            });
+            document.querySelectorAll('.nav-link').forEach(anchor => { anchor.addEventListener('click', function(e){ e.preventDefault(); const targetId = this.getAttribute('href'); if(targetId && targetId !== '#') document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' }); }); });
+            document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert("✅ Xabaringiz qabul qilindi! Tez orada javob yuboraman."); e.target.reset(); });
+        })();
+    </script>
+</body>
+</html>
